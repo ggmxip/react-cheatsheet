@@ -1,16 +1,38 @@
-# React + Vite
+# React Visualized
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive React interview cheat sheet with live demos, code playground, and a cyberpunk-themed UI. Built for developers who want to learn React concepts by seeing them in action.
 
-Currently, two official plugins are available:
+## Value
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **19 interactive sections** covering React hooks (useState, useEffect, useRef, useContext, useReducer, useCallback, useMemo), components, props, JSX, forms, error boundaries, conditional rendering, and more
+- **Live code playground** powered by Sandpack — edit and run React code directly in the browser
+- **Interactive demos** with live examples you can toggle between code and result views
+- **Search** — quickly filter sections by title or keyword
+- **Animated visuals** — glitch text effects, floating neon orbs, CRT scanlines, and particle animations
+- **Mobile responsive** with a hamburger navigation menu
+- Perfect for interview prep, quick reference, or teaching React
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite
+- Sandpack (live code editor)
+- Prism.js (syntax highlighting)
+- Pure CSS cyberpunk theme (no UI framework)
 
-## Expanding the ESLint configuration
+## Usage
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev      # development server at localhost:5173
+npm run build    # production build to dist/
+npm run preview  # preview production build
+```
+
+## Deployment
+
+The site is deployed to GitHub Pages at **https://ggmxip.github.io/react-cheatsheet/**.
+
+```bash
+npm run deploy   # build and push to gh-pages branch
+```

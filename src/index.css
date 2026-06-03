@@ -1,42 +1,50 @@
 :root {
-  --bg: #011627;
-  --bg-secondary: #011e3a;
-  --text: #d6deeb;
-  --text-h: #ffffff;
-  --text-secondary: #7e9cb8;
-  --border: #1d3b53;
-  --accent: #82aaff;
-  --accent-light: rgba(130, 170, 255, 0.12);
-  --accent-border: rgba(130, 170, 255, 0.35);
-  --code-bg: #011627;
-  --card-bg: #011e3a;
-  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-  --sidebar-bg: #010e1a;
-  --hover-bg: #0a2840;
-  --copy-btn-bg: #1d3b53;
-  --copy-btn-hover: #2a4f6e;
-  --demo-tab-bg: #0a2840;
-  --demo-tab-active: #011e3a;
-
-  --terminal-dot-red: #ff5f56;
-  --terminal-dot-yellow: #ffbd2e;
-  --terminal-dot-green: #27c93f;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --bg: #050510;
+  --bg-secondary: #0a0a1a;
+  --text: #b0b0c8;
+  --text-h: #f0f0ff;
+  --text-secondary: #707088;
+  --border: rgba(255, 255, 255, 0.06);
+  --accent-cyan: #00f0ff;
+  --accent-magenta: #ff0055;
+  --accent-gold: #ffdd00;
+  --accent-purple: #a78bfa;
+  --accent-glow: rgba(0, 240, 255, 0.12);
+  --magenta-glow: rgba(255, 0, 85, 0.12);
+  --gold-glow: rgba(255, 221, 0, 0.10);
+  --card-bg: rgba(255, 255, 255, 0.025);
+  --card-border: rgba(255, 255, 255, 0.06);
+  --hover-bg: rgba(255, 255, 255, 0.04);
+  --code-bg: #08081a;
+  --code-border: rgba(0, 240, 255, 0.15);
+  --nav-blur: rgba(5, 5, 16, 0.85);
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
   --mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
-  --sidebar-width: 260px;
-  --playground-width: 480px;
+  --gradient-hero: linear-gradient(135deg, #00f0ff, #ff0055, #ffdd00);
+  --gradient-heading: linear-gradient(135deg, #00f0ff, #a78bfa);
+  --gradient-cyber: linear-gradient(135deg, #00f0ff, #ff0055);
+  --shadow-glow: 0 0 30px rgba(0, 240, 255, 0.08);
+  --nav-height: 64px;
+  --grid-color: rgba(0, 240, 255, 0.04);
 
-  font: 16px/1.6 var(--sans);
+  font: 16px/1.65 var(--sans);
   color-scheme: dark;
   color: var(--text);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 50px 50px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -47,31 +55,115 @@ body {
 #root {
   min-height: 100svh;
   display: flex;
+  flex-direction: column;
+  position: relative;
 }
 
-p { margin: 0 0 12px; }
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+#root::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+}
+
+p { margin: 0 0 16px; }
 p:last-child { margin-bottom: 0; }
 
 h1, h2, h3, h4 {
   font-family: var(--sans);
   font-weight: 600;
   color: var(--text-h);
-  line-height: 1.3;
+  line-height: 1.25;
+  margin: 0;
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-cyan);
   text-decoration: none;
+  transition: opacity 0.2s;
 }
 a:hover {
-  text-decoration: underline;
-}
-
-img, svg {
-  max-width: 100%;
-  height: auto;
+  opacity: 0.8;
 }
 
 ::selection {
-  background: rgba(130, 170, 255, 0.3);
+  background: rgba(0, 240, 255, 0.2);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* ===== Glitch Keyframes ===== */
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0) skewX(0); }
+  91% { transform: translate(-3px, 1px) skewX(-1deg); }
+  92% { transform: translate(3px, -1px) skewX(1deg); }
+  93% { transform: translate(-1px, 2px); }
+  94% { transform: translate(1px, -2px); }
+  95% { transform: translate(-4px, 1px); }
+}
+
+@keyframes glitch-before {
+  0%, 90%, 100% { clip-path: inset(0); transform: translate(0); }
+  91% { clip-path: inset(30% 0 50% 0); transform: translate(-6px); }
+  92% { clip-path: inset(10% 0 70% 0); transform: translate(6px); }
+  93% { clip-path: inset(60% 0 20% 0); transform: translate(-4px); }
+  94% { clip-path: inset(40% 0 40% 0); transform: translate(4px); }
+}
+
+@keyframes glitch-after {
+  0%, 90%, 100% { clip-path: inset(0); transform: translate(0); }
+  91% { clip-path: inset(50% 0 30% 0); transform: translate(6px); }
+  92% { clip-path: inset(20% 0 60% 0); transform: translate(-6px); }
+  93% { clip-path: inset(70% 0 10% 0); transform: translate(4px); }
+  94% { clip-path: inset(30% 0 50% 0); transform: translate(-4px); }
+}
+
+/* ===== Cyberpunk Utility Animations ===== */
+@keyframes pulse-neon {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.25), 0 0 40px rgba(255, 0, 85, 0.05); }
+  50% { box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), 0 0 60px rgba(255, 0, 85, 0.15); }
+}
+
+@keyframes code-border-pulse {
+  0%, 100% { border-left-color: var(--accent-cyan); }
+  33% { border-left-color: var(--accent-magenta); }
+  66% { border-left-color: var(--accent-gold); }
+}
+
+@keyframes particle-rise {
+  0% { transform: translateY(0) scale(0.3); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.8; }
+  100% { transform: translateY(-180px) scale(1); opacity: 0; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
 }
