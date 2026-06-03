@@ -1,0 +1,77 @@
+:root {
+  --bg: #011627;
+  --bg-secondary: #011e3a;
+  --text: #d6deeb;
+  --text-h: #ffffff;
+  --text-secondary: #7e9cb8;
+  --border: #1d3b53;
+  --accent: #82aaff;
+  --accent-light: rgba(130, 170, 255, 0.12);
+  --accent-border: rgba(130, 170, 255, 0.35);
+  --code-bg: #011627;
+  --card-bg: #011e3a;
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --sidebar-bg: #010e1a;
+  --hover-bg: #0a2840;
+  --copy-btn-bg: #1d3b53;
+  --copy-btn-hover: #2a4f6e;
+  --demo-tab-bg: #0a2840;
+  --demo-tab-active: #011e3a;
+
+  --terminal-dot-red: #ff5f56;
+  --terminal-dot-yellow: #ffbd2e;
+  --terminal-dot-green: #27c93f;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  --sidebar-width: 260px;
+  --playground-width: 480px;
+
+  font: 16px/1.6 var(--sans);
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+}
+
+p { margin: 0 0 12px; }
+p:last-child { margin-bottom: 0; }
+
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--text-h);
+  line-height: 1.3;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: rgba(130, 170, 255, 0.3);
+}
